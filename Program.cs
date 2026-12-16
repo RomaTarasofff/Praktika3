@@ -1,9 +1,12 @@
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Http.Features;
 using Praktika3.Models;
 using Praktika3.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
+builder.Services.AddDataProtection()
+    .PersistKeysToFileSystem(new DirectoryInfo(Path.Combine(builder.Environment.ContentRootPath, "App_Data", "keys")));
 builder.Services.Configure<FormOptions>(options =>
     options.MultipartBodyLengthLimit = ComposeNotification.MaxAttachmentBytes + 1024 * 1024);
 builder.Services.Configure<SmtpOptions>(builder.Configuration.GetSection("Smtp"));
@@ -21,4 +24,5 @@ var app = builder.Build();
 app.UseStaticFiles();
 app.MapControllerRoute("default", "{controller=Notifications}/{action=Index}/{id?}");
 app.Run();
+
 
