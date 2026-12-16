@@ -27,7 +27,7 @@ public sealed class TelegramSender(HttpClient http, IOptions<TelegramOptions> op
             var recipient = form.Recipient.Trim();
             using var response = form.Attachment is { } file
                 ? await SendDocumentAsync(api, settings.BotToken, recipient, form.Message, file, content, requestAborted)
-                : await http.PostAsJsonAsync(new Uri(api, $"bot{settings.BotToken}/sendMessage"),
+                : await http.PostAsJsonAsync(new Uri(api, $"./bot{settings.BotToken}/sendMessage"),
                     new { chat_id = recipient, text = form.Message }, requestAborted);
 
             if (!response.IsSuccessStatusCode)
@@ -67,6 +67,7 @@ public sealed class TelegramSender(HttpClient http, IOptions<TelegramOptions> op
         content.Add(document, "document", NotificationDispatcher.AttachmentName(file));
         content.Add(new StringContent(chatId), "chat_id");
         content.Add(new StringContent(caption), "caption");
-        return http.PostAsync(new Uri(api, $"bot{token}/sendDocument"), content, cancellationToken);
+        return http.PostAsync(new Uri(api, $"./bot{token}/sendDocument"), content, cancellationToken);
     }
 }
+
