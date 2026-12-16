@@ -1,0 +1,41 @@
+@model ComposeNotification
+@{
+    ViewData["Title"] = "Новое уведомление";
+}
+<h1>Новое уведомление</h1>
+<form asp-action="Index" method="post" enctype="multipart/form-data" class="compose">
+    <fieldset>
+        <legend>Канал отправки</legend>
+        <div class="channels">
+            <label><input asp-for="Channel" type="radio" value="Email" id="channel-email"> Электронная почта</label>
+            <label><input asp-for="Channel" type="radio" value="Telegram" id="channel-telegram"> Telegram</label>
+        </div>
+        <span asp-validation-for="Channel"></span>
+    </fieldset>
+    <div class="field">
+        <label asp-for="Recipient">Получатель</label>
+        <input asp-for="Recipient" maxlength="254" required aria-describedby="recipient-help">
+        <small id="recipient-help">Для email укажите адрес. Для Telegram — числовой chat_id или @@username канала.</small>
+        <span asp-validation-for="Recipient"></span>
+    </div>
+    <div id="subject-field" class="field">
+        <label asp-for="Subject">Тема письма</label>
+        <input asp-for="Subject" maxlength="200">
+        <span asp-validation-for="Subject"></span>
+    </div>
+    <div class="field">
+        <label asp-for="Message">Текст сообщения</label>
+        <textarea asp-for="Message" rows="6" maxlength="4000" required></textarea>
+        <span asp-validation-for="Message"></span>
+    </div>
+    <div class="field">
+        <label asp-for="Attachment">Вложение</label>
+        <input asp-for="Attachment" type="file" aria-describedby="attachment-help">
+        <small id="attachment-help">Один файл размером до 10 МиБ.</small>
+        <span asp-validation-for="Attachment"></span>
+    </div>
+    <button type="submit">Отправить</button>
+</form>
+@section Scripts {
+    <script src="~/compose.js" asp-append-version="true" defer></script>
+}
