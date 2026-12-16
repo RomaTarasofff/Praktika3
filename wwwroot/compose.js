@@ -3,7 +3,6 @@ const recipient = document.getElementById("Recipient");
 const subject = document.getElementById("Subject");
 const subjectField = document.getElementById("subject-field");
 const recipientHelp = document.getElementById("recipient-help");
-const attachment = document.getElementById("Attachment");
 const attachmentHelp = document.getElementById("attachment-help");
 
 function updateChannel() {

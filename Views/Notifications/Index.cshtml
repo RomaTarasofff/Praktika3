@@ -3,6 +3,14 @@
     ViewData["Title"] = "Новое уведомление";
 }
 <h1>Новое уведомление</h1>
+@if (ViewData["Success"] is string success)
+{
+    <p class="notice success" role="status">@success</p>
+}
+@if (ViewData["Failure"] is string failure)
+{
+    <p class="notice failure" role="alert">@failure Если был выбран файл, прикрепите его заново перед повторной отправкой.</p>
+}
 <form asp-action="Index" method="post" enctype="multipart/form-data" class="compose">
     <fieldset>
         <legend>Канал отправки</legend>
@@ -39,3 +47,4 @@
 @section Scripts {
     <script src="~/compose.js" asp-append-version="true" defer></script>
 }
+
