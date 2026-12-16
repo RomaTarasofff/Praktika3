@@ -9,7 +9,10 @@
 }
 @if (ViewData["Failure"] is string failure)
 {
-    <p class="notice failure" role="alert">@failure Если был выбран файл, прикрепите его заново перед повторной отправкой.</p>
+    <p class="notice failure" role="alert">@failure@if (Model.Attachment is not null)
+    {
+        <text> Перед повторной отправкой прикрепите файл заново.</text>
+    }</p>
 }
 @if (TempData["JournalWarning"] is string warning)
 {

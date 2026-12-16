@@ -12,16 +12,15 @@
 
 ## Настройка подключения
 
-В `appsettings.json` заданы структура конфигурации и значения по умолчанию. Подставьте параметры своего сервиса в **локальные секреты**. Выполните команды из каталога проекта и замените значения в кавычках на свои:
+По умолчанию настроен Gmail SMTP с STARTTLS на порту 587. Для отправки нужно указать адрес аккаунта Gmail и пароль приложения Google. Чтобы создать пароль приложения, включите двухэтапную проверку и откройте [пароли приложений Google](https://myaccount.google.com/apppasswords). В Visual Studio выберите **Управление секретами пользователя** в меню проекта или задайте настройки из каталога проекта:
 
 ```powershell
-dotnet user-secrets set "Smtp:Host" "smtp.example.com"
-dotnet user-secrets set "Smtp:Port" "587"
-dotnet user-secrets set "Smtp:FromAddress" "sender@example.com"
-dotnet user-secrets set "Smtp:Username" "sender@example.com"
-dotnet user-secrets set "Smtp:Password" "ВАШ_ПАРОЛЬ_ДЛЯ_SMTP"
+dotnet user-secrets set "Smtp:Username" "ВАШ_АДРЕС_GMAIL"
+dotnet user-secrets set "Smtp:Password" "ВАШ_ПАРОЛЬ_ПРИЛОЖЕНИЯ_GOOGLE"
 dotnet user-secrets set "Telegram:BotToken" "ВАШ_ТОКЕН_БОТА"
 ```
+
+Перезапустите приложение. При пустом `Smtp:FromAddress` адресом отправителя будет `Smtp:Username`. Для другого SMTP-провайдера переопределите `Smtp:Host`, `Smtp:Port` и `Smtp:UseStartTls` по его инструкции.
 
 Команды записывают настройки вне репозитория и используются профилем `Development`. В Visual Studio их также можно задать через **Управление секретами пользователя** в меню проекта. Для запуска в другом окружении можно передать те же параметры переменными среды с разделителем `__`, например `Smtp__Host` и `Telegram__BotToken`.
 
