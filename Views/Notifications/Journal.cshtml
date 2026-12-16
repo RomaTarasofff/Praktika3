@@ -1,0 +1,35 @@
+@model JournalPage
+@{
+    ViewData["Title"] = "Журнал отправки";
+}
+<h1>Журнал отправки</h1>
+@if (Model.ReadFailed)
+{
+    <p class="notice failure" role="alert">Журнал недоступен. Проверьте путь к файлу и права доступа.</p>
+}
+else if (Model.Entries.Count == 0)
+{
+    <p class="notice">Операций отправки пока нет.</p>
+}
+else
+{
+    <div class="table-wrap">
+        <table>
+            <caption>Последние операции, время UTC</caption>
+            <thead>
+                <tr><th scope="col">Дата и время</th><th scope="col">Канал</th><th scope="col">Получатель</th><th scope="col">Результат</th></tr>
+            </thead>
+            <tbody>
+            @foreach (var entry in Model.Entries)
+            {
+                <tr>
+                    <td><time datetime="@entry.SentAt.ToString("O")">@entry.SentAt.ToString("dd.MM.yyyy HH:mm:ss")</time></td>
+                    <td>@(entry.Channel == Channel.Email ? "Email" : "Telegram")</td>
+                    <td class="recipient">@entry.Recipient</td>
+                    <td><strong class="@(entry.Success ? "success-text" : "failure-text")">@(entry.Success ? "Успешно" : "Ошибка")</strong><br>@entry.Result</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

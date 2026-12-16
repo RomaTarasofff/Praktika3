@@ -9,8 +9,10 @@
 <body>
     <header class="topbar"><div class="topbar-inner">
         <a class="wordmark" asp-action="Index" asp-controller="Notifications">Уведомления</a>
+        <nav aria-label="Основная навигация"><a asp-action="Index">Новое</a><a asp-action="Journal">Журнал</a></nav>
     </div></header>
     <main class="shell">@RenderBody()</main>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
+

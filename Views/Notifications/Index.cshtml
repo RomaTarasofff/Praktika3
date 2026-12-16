@@ -3,7 +3,7 @@
     ViewData["Title"] = "Новое уведомление";
 }
 <h1>Новое уведомление</h1>
-@if (ViewData["Success"] is string success)
+@if (TempData["Success"] is string success)
 {
     <p class="notice success" role="status">@success</p>
 }
@@ -11,7 +11,12 @@
 {
     <p class="notice failure" role="alert">@failure Если был выбран файл, прикрепите его заново перед повторной отправкой.</p>
 }
+@if (TempData["JournalWarning"] is string warning)
+{
+    <p class="notice failure" role="alert">@warning</p>
+}
 <form asp-action="Index" method="post" enctype="multipart/form-data" class="compose">
+    <div asp-validation-summary="ModelOnly"></div>
     <fieldset>
         <legend>Канал отправки</legend>
         <div class="channels">
@@ -47,4 +52,5 @@
 @section Scripts {
     <script src="~/compose.js" asp-append-version="true" defer></script>
 }
+
 

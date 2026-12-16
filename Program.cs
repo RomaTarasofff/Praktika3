@@ -15,8 +15,10 @@ builder.Services.AddSingleton(_ => new HttpClient(new SocketsHttpHandler { Allow
 builder.Services.AddScoped<SmtpSender>();
 builder.Services.AddScoped<TelegramSender>();
 builder.Services.AddScoped<NotificationDispatcher>();
+builder.Services.AddSingleton<NotificationJournal>();
 
 var app = builder.Build();
 app.UseStaticFiles();
 app.MapControllerRoute("default", "{controller=Notifications}/{action=Index}/{id?}");
 app.Run();
+

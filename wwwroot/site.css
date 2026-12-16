@@ -51,3 +51,17 @@ button:hover { background: #00534d; }
 :focus-visible { outline: 3px solid #087ab1; outline-offset: 3px; }
 .field-validation-error { color: #9c2635; margin-top: 6px; }
 [hidden] { display: none !important; }
+.topbar nav { display: flex; gap: 18px; }
+.notice { padding: 12px 16px; border: 1px solid #d5dfe8; background: white; border-radius: 6px; margin: 0 0 16px; }
+.notice.success { background: #e8f5ef; border-color: #9dc9b3; color: #15583a; }
+.notice.failure { background: #fff0ef; border-color: #deb4b4; color: #87262e; }
+.success-text { color: #15583a; }
+.failure-text, .validation-summary-errors { color: #87262e; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; background: white; border-collapse: collapse; }
+caption { text-align: left; padding-bottom: 10px; color: #485e72; }
+th, td { padding: 12px 13px; border-bottom: 1px solid #d5dfe8; text-align: left; vertical-align: top; }
+th { background: #e4ecf4; }
+td:first-child { white-space: nowrap; }
+.recipient { overflow-wrap: anywhere; min-width: 9rem; }
+
